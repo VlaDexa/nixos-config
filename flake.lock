@@ -767,6 +767,18 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-yt-dlp-update": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-eL83POklBPh6l8zUdl7CZOTX2NEJlf1toTZc7deXMO8=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/592367.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/592367.patch"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -952,6 +964,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-patch-yt-dlp-update": "nixpkgs-patch-yt-dlp-update",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixvim": "nixvim",
         "nixvim-config": "nixvim-config",

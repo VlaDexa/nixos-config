@@ -86,6 +86,10 @@
       url = "github:firelzrd/bore-scheduler";
       flake = false;
     };
+    nixpkgs-patch-yt-dlp-update = {
+      url = "https://github.com/NixOS/nixpkgs/pull/592367.patch";
+      flake = false;
+    };
   };
   outputs =
     {
