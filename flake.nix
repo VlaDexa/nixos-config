@@ -204,6 +204,7 @@
                   config.flake.modules.nixos.gaming
                   config.flake.modules.nixos.jackett
                   config.flake.modules.nixos.jellyfin
+                  config.flake.modules.nixos.radicle
                   config.flake.modules.nixos.rusticl
                   config.flake.modules.nixos.workstation
                   config.flake.modules.nixos.workstation-hm
