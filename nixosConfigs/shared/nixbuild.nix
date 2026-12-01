@@ -21,7 +21,9 @@
   };
 
   nix = {
-    distributedBuilds = true;
+    # Opt-in only: /etc/nix/machines is still generated, but not used by default.
+    # Enable per command with `--builders @/etc/nix/machines`.
+    distributedBuilds = false;
     settings.builders-use-substitutes = true;
     buildMachines = [
       {
