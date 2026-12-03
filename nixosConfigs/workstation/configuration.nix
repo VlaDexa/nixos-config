@@ -8,7 +8,7 @@
   imports = [
     ./hyprland/system.nix
   ];
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 
   system.etc.overlay.enable = true;
   # services.userborn.enable = true;
@@ -75,6 +75,7 @@
   services.mullvad-vpn = {
     enable = true;
     enableExcludeWrapper = false;
+    gui.enable = true;
   };
 
   # Add static location
