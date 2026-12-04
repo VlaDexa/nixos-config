@@ -66,9 +66,10 @@
       };
 
       home.packages = with pkgs; [
-        heroic
-        gamescope
+        epic-games-launcher
         gamemode
+        gamescope
+        heroic
       ];
     };
 }
