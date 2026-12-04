@@ -26,7 +26,6 @@ in
         ];
 
         home.packages = with pkgs; [
-          mullvad-vpn
           qbittorrent
           android-tools
 

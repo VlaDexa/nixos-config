@@ -43,18 +43,6 @@
     ];
     networkmanager.dns = "none";
 
-    # Open ports in the firewall.
-    firewall =
-      let
-        kdeconnectPortRange = {
-          from = 1714;
-          to = 1764;
-        };
-      in
-      {
-        allowedTCPPortRanges = [ kdeconnectPortRange ];
-        allowedUDPPortRanges = [ kdeconnectPortRange ];
-      };
   };
   systemd.network.networks."99-ethernet-default-dhcp" = {
     dhcpV4Config.UseDNS = false;
@@ -207,15 +195,22 @@
   programs = {
     fish.enable = true;
 
+    # The daemon itself is started by home-manager's services.kdeconnect
+    kdeconnect.openFirewall = true;
+
     ssh = {
       startAgent = true;
       enableAskPassword = true;
-      extraConfig = ''
-        Host vpn.vladexa.xyz
-            Port 5555
-        Host ssh-vps.vladexa.xyz
-            ProxyCommand ${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h
-      '';
+      hosts = {
+        "vpn.vladexa.xyz" = {
+          order = 100;
+          Port = 5555;
+        };
+        "ssh-vps.vladexa.xyz" = {
+          order = 200;
+          ProxyCommand = "${lib.getExe pkgs.cloudflared} access ssh --hostname %h";
+        };
+      };
     };
 
     gnupg.agent.enable = true;

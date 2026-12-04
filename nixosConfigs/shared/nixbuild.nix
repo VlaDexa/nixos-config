@@ -5,13 +5,13 @@
     mode = "0400";
   };
 
-  programs.ssh.extraConfig = ''
-    Host eu.nixbuild.net
-    PubkeyAcceptedKeyTypes ssh-ed25519
-    ServerAliveInterval 60
-    IPQoS throughput
-    IdentityFile ${config.sops.secrets.nixpkgs_key.path}
-  '';
+  programs.ssh.hosts."eu.nixbuild.net" = {
+    order = 300;
+    PubkeyAcceptedKeyTypes = "ssh-ed25519";
+    ServerAliveInterval = 60;
+    IPQoS = "throughput";
+    IdentityFile = config.sops.secrets.nixpkgs_key.path;
+  };
 
   programs.ssh.knownHosts = {
     nixbuild = {
