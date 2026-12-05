@@ -22,7 +22,7 @@
       ];
 
       programs.firefox.profiles.vladexa.extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
-        seventv
+        pkgs.nur.repos.rycee.firefox-addons."7tv-new"
         ttv-lol-pro
       ];
 
