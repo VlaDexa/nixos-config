@@ -86,6 +86,14 @@
       url = "github:firelzrd/bore-scheduler";
       flake = false;
     };
+    nixpkgs-patch-599708 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/599708.patch";
+      flake = false;
+    };
+    nixpkgs-patch-nvim-13 = {
+      url = "https://github.com/NixOS/nixpkgs/pull/599971.patch";
+      flake = false;
+    };
   };
   outputs =
     {

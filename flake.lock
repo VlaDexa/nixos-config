@@ -817,6 +817,30 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-599708": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-GetTM0+c0XVBFDlnvLmR9Rzl+lkEdsWDjiUscZiMSCc=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599708.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599708.patch"
+      }
+    },
+    "nixpkgs-patch-nvim-13": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-JqogNOSCrDkV4jFyzEFfweLew2BiSjJOXmnBAha4XrI=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599971.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/599971.patch"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -1002,6 +1026,8 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-patch-599708": "nixpkgs-patch-599708",
+        "nixpkgs-patch-nvim-13": "nixpkgs-patch-nvim-13",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixvim": "nixvim",
         "nixvim-config": "nixvim-config",
