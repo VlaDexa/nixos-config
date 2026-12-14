@@ -149,5 +149,14 @@
     abrmd.enable = true;
   };
 
+  fonts.packages = [
+    (pkgs.google-fonts.override {
+      fonts = [
+        "Saira Condensed"
+        "MuseoModerno"
+      ];
+    })
+  ];
+
   nixpkgs.config.chromium.enableWideVine = true;
 }
