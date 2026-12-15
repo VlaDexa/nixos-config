@@ -1,5 +1,7 @@
+{ moduleWithSystem, ... }:
 {
-  flake.modules.homeManager.matrix-client =
+  flake.modules.homeManager.matrix-client = moduleWithSystem (
+    { inputs', ... }:
     {
       pkgs,
       lib,
@@ -28,6 +30,10 @@
         Unit.Description = pkgs.gomuks-web.meta.description;
       };
 
-      home.packages = [ pkgs.fluffychat ];
-    };
+      home.packages = [
+        pkgs.fluffychat
+        inputs'.sable.packages.sable-desktop
+      ];
+    }
+  );
 }
