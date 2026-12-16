@@ -86,10 +86,6 @@
       url = "github:firelzrd/bore-scheduler";
       flake = false;
     };
-    nixpkgs-patch-ly-fix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/601969.patch";
-      flake = false;
-    };
     sable = {
       url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/latest";
       inputs.nixpkgs.follows = "nixpkgs";
