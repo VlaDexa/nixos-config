@@ -15,7 +15,7 @@
         remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
         extraCompatPackages = with pkgs; [
           proton-ge-bin
-          nur.repos.vladexa.proton-cachyos-v3
+          nur.repos.vladexa.proton-cachyos-v3-llvm
         ];
         gamescopeSession = {
           enable = true;
@@ -42,9 +42,9 @@
         steamPackage = osConfig.programs.steam.package;
         protonPackages = [
           pkgs.proton-ge-bin
-          pkgs.nur.repos.vladexa.proton-cachyos-v3
+          pkgs.nur.repos.vladexa.proton-cachyos-v3-llvm
         ];
-        defaultWinePackage = pkgs.nur.repos.vladexa.proton-cachyos-v3;
+        defaultWinePackage = pkgs.nur.repos.vladexa.proton-cachyos-v3-llvm;
       };
 
       systemd.user.services.steam = {
