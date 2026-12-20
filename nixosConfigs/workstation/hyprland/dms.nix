@@ -45,6 +45,7 @@
             weatherCoordinates = "46.5576439,15.6455854";
             useAutoLocation = false;
             weatherEnabled = true;
+            dockConfigs = [ { enabled = false; } ];
             barConfigs = [
               {
                 # Default shit
@@ -69,8 +70,25 @@
                 rightWidgets = [
                   "systemTray"
                   "clipboard"
-                  "cpuUsage"
-                  "memUsage"
+                  {
+                    id = "sysmon";
+                    enabled = true;
+                    metrics = [
+                      {
+                        device = "cpu";
+                        vals = [ "usage" ];
+                        graph = false;
+                        on = true;
+                      }
+                      {
+                        device = "memory";
+                        vals = [ "used" ];
+                        graph = false;
+                        on = true;
+                      }
+                    ];
+                    popout = "device";
+                  }
                   "notificationButton"
                   "battery"
                   "controlCenterButton"
