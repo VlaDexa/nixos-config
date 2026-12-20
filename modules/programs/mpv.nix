@@ -73,6 +73,10 @@
             sub-auto = "fuzzy";
             sub-file-paths = "Subs:subs:Subtitles:subtitles";
           };
+          bindings = {
+            # mpv 0.40 changed right click from pause to opening the context menu
+            MBTN_RIGHT = "cycle pause";
+          };
           profiles = {
             stream = {
               profile = "low-latency";
