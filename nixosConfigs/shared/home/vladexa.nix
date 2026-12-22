@@ -65,7 +65,15 @@ in
     age.keyFile = "/var/lib/sops-nix/key.txt";
 
     secrets.ssh_key = { };
+    secrets.github_pat = { };
+    templates."github-token-nix.conf".content = ''
+      access-tokens = github.com=${config.sops.placeholder.github_pat}
+    '';
   };
+
+  nix.extraOptions = ''
+    !include ${config.sops.templates."github-token-nix.conf".path}
+  '';
 
   accounts.email.accounts =
     let
