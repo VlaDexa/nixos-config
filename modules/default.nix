@@ -11,5 +11,6 @@
     ./plymouth.nix
     ./rusticl.nix
     ./jackett.nix
+    ./backup.nix
   ];
 }
