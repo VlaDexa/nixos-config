@@ -262,6 +262,7 @@ in
           force = true;
         };
         settings."extensions.autoDisableScopes" = 0;
+        settings."dom.events.dataTransfer.imageAsFile.enabled" = true;
         extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
           bitwarden
           indie-wiki-buddy
