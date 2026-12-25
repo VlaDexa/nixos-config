@@ -319,11 +319,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1798115534,
-        "narHash": "sha256-Gi5ZiUEyyQnWdpMY1qeIA4K+RIFMkwWotTXApDN3t9I=",
+        "lastModified": 1798152127,
+        "narHash": "sha256-zo4mPEBAC7JstOACWefNUyxNcGHJ/2b0lmi0IfFLKO4=",
         "owner": "hyprwm",
         "repo": "Hyprland",
-        "rev": "f6bd81b95e609ea1ca1baa8bd1adabd9bcfa1d3c",
+        "rev": "eb2e20647629e210ea5e8add5a05ebc103a3fdd8",
         "type": "github"
       },
       "original": {
@@ -794,11 +794,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
         "type": "github"
       },
       "original": {
@@ -839,6 +839,42 @@
         "type": "github"
       }
     },
+    "nixpkgs-patch-libgit-fix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-Vm4jn3nxSPWIkjo4mWhKq2LBBnVD/5S0bSTMdrNHqLc=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/606791.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/606791.patch"
+      }
+    },
+    "nixpkgs-patch-mission-center-fix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-QkjvFbWVpuzM6iPy2kvq5mC0M/WiHe6ZBqThACsfsUk=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607267.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607267.patch"
+      }
+    },
+    "nixpkgs-patch-zluda-cargo-fix": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-sUrZUMazfB3tEKwp1kPpnQ7/Vp2UN7rQNgzi4Lia9FA=",
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607288.patch"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/NixOS/nixpkgs/pull/607288.patch"
+      }
+    },
     "nixpkgs-patcher": {
       "locked": {
         "lastModified": 1793529490,
@@ -856,11 +892,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798133650,
+        "narHash": "sha256-ejmD5mC0S2N2E7mJDaY4AW9CZSJ1CThjysHPc/swVrg=",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1151249.cdaea047fcab/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
@@ -928,11 +964,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798119466,
-        "narHash": "sha256-cLvcPv5pgOUjNryRiTpt/r0Z1+2CWF2zxoVK/OIEGbo=",
+        "lastModified": 1798207990,
+        "narHash": "sha256-9G3yi+c1QjY86JM/AapKVhHEMNx7EnnboCAQe103ylk=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "7b4672ff7d61059d3800d54b25182d16bd0e9300",
+        "rev": "58e119226c6309dd8cd2ca73073e9fade6a9009a",
         "type": "github"
       },
       "original": {
@@ -1024,6 +1060,9 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "nixpkgs-patch-libgit-fix": "nixpkgs-patch-libgit-fix",
+        "nixpkgs-patch-mission-center-fix": "nixpkgs-patch-mission-center-fix",
+        "nixpkgs-patch-zluda-cargo-fix": "nixpkgs-patch-zluda-cargo-fix",
         "nixpkgs-patcher": "nixpkgs-patcher",
         "nixvim": "nixvim",
         "nixvim-config": "nixvim-config",
@@ -1055,23 +1094,45 @@
         "type": "github"
       }
     },
-    "sable": {
+    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
+          "sable",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794781020,
-        "narHash": "sha256-3ndyjU2/oBpBWGJPkPoynQm7uCzSmYFGDCvzMUmS7qw=",
-        "ref": "refs/tags/latest",
-        "rev": "19fb8f54c8def174009a1ee20fc2bc78b97cf545",
-        "revCount": 8268,
+        "lastModified": 1798101307,
+        "narHash": "sha256-haDRG2CRLc/xHMMx4mXyP+V4gugRZKQ7KT8Dy5EJBPM=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "1d4d0e1bdcafcbabe88c47b106d403765008b47e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sable": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1798209033,
+        "narHash": "sha256-vfStnoBCkl2ElHiJU4mFDKTaZiyEOMPCAkE5SCOXjBI=",
+        "ref": "release",
+        "rev": "280247181742a9e042ae258e0adf72e84495c32c",
+        "revCount": 9758,
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
       },
       "original": {
-        "ref": "refs/tags/latest",
+        "ref": "release",
         "type": "git",
         "url": "https://git.sable.moe/SableClient/sable-next"
       }

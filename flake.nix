@@ -87,8 +87,20 @@
       flake = false;
     };
     sable = {
-      url = "git+https://git.sable.moe/SableClient/sable-next?ref=refs/tags/latest";
+      url = "git+https://git.sable.moe/SableClient/sable-next?ref=release";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs-patch-libgit-fix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/606791.patch";
+      flake = false;
+    };
+    nixpkgs-patch-mission-center-fix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/607267.patch";
+      flake = false;
+    };
+    nixpkgs-patch-zluda-cargo-fix = {
+      url = "https://github.com/NixOS/nixpkgs/pull/607288.patch";
+      flake = false;
     };
   };
   outputs =
