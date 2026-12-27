@@ -75,6 +75,7 @@
         systems.follows = "hyprland/systems";
         aquamarine.follows = "hyprland/aquamarine";
         hyprgraphics.follows = "hyprland/hyprgraphics";
+        hyprtoolkit.follows = "hyprland/hyprtoolkit";
         hyprutils.follows = "hyprland/hyprutils";
       };
     };
@@ -92,10 +93,6 @@
     };
     nixpkgs-patch-libgit-fix = {
       url = "https://github.com/NixOS/nixpkgs/pull/606791.patch";
-      flake = false;
-    };
-    nixpkgs-patch-mission-center-fix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/607267.patch";
       flake = false;
     };
     nixpkgs-patch-zluda-cargo-fix = {
