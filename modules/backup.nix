@@ -1,8 +1,14 @@
 {
   flake.modules.nixos.backup =
-    { config, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       backupMount = "/mnt/Backup";
+      vpsStaging = "/var/lib/vps-backup";
       home = "/home/vladexa";
       # borg strips the leading slash from paths before matching patterns
       h = "home/vladexa";
@@ -62,6 +68,62 @@
         paths = [ "${home}/Code" ];
         patterns = codePatterns;
         prune.keep.daily = 7;
+      };
+
+      # Databases of the VPS (vps-nixos/backup.nix makes the snapshots), without the media in R2.
+      # The local copy in vpsStaging keeps the daily transfers small.
+      services.borgbackup.jobs.vps = common // {
+        inhibitsSleep = true;
+        startAt = "daily";
+        paths = [ vpsStaging ];
+        readWritePaths = [ vpsStaging ];
+        preHook = common.preHook + ''
+          vps=root@ssh-vps.vladexa.xyz
+          export RSYNC_RSH="ssh -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=30 -o ServerAliveCountMax=4 -o IdentitiesOnly=yes -i ${home}/.ssh/id_ed25519 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${home}/.ssh/known_hosts"
+          $RSYNC_RSH $vps vps-backup prepare
+          fetch() {
+            ${lib.getExe pkgs.rsync} -a --numeric-ids --delete "$vps:$1/" "${vpsStaging}/$2/"
+          }
+          fetch /var/backup/vaultwarden vaultwarden
+          fetch /var/lib/tuwunel/checkpoint-backup tuwunel
+          $RSYNC_RSH $vps vps-backup cleanup
+
+          bridge="${vpsStaging}/mautrix-telegram"
+          mkdir -p "$bridge"
+          ${lib.getExe pkgs.rsync} -a --numeric-ids "$vps:/var/lib/mautrix-telegram/config.json" "$vps:/var/lib/mautrix-telegram/telegram-registration.yaml" "$bridge/"
+          # Restore with: sqlite3 mautrix-telegram.db < mautrix-telegram.sql
+          $RSYNC_RSH -C $vps vps-backup dump-bridge > "$bridge/mautrix-telegram.sql.tmp"
+          if [[ $(tail -n 1 "$bridge/mautrix-telegram.sql.tmp") != "COMMIT;" ]]; then
+            echo "The bridge database dump is incomplete" >&2
+            exit 1
+          fi
+          mv "$bridge/mautrix-telegram.sql.tmp" "$bridge/mautrix-telegram.sql"
+        '';
+        prune.keep = {
+          daily = 7;
+          weekly = 4;
+          monthly = 6;
+        };
+      };
+
+      # Persistent timers fire right after boot, before the network is up
+      systemd.services.borgbackup-job-vps = {
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
+        # After waking from sleep the network can take a moment: up to 6 tries, 10 minutes apart
+        startLimitIntervalSec = 3 * 60 * 60;
+        startLimitBurst = 6;
+        serviceConfig = {
+          Restart = "on-failure";
+          RestartSec = "10min";
+        };
+      };
+
+      # Holds password vaults and chat databases: root only
+      systemd.tmpfiles.settings."10-vps-backup".${vpsStaging}.d = {
+        user = "root";
+        group = "root";
+        mode = "0700";
       };
 
       services.borgbackup.jobs.full = common // {
