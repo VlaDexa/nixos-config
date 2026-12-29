@@ -107,13 +107,15 @@
       };
 
       # Persistent timers fire right after boot, before the network is up
-      systemd.services.borgbackup-job-vps = {
-        wants = [ "network-online.target" ];
-        after = [ "network-online.target" ];
-        # After waking from sleep the network can take a moment: up to 6 tries, 10 minutes apart
-        startLimitIntervalSec = 3 * 60 * 60;
-        startLimitBurst = 6;
-        serviceConfig = {
+      systemd-nix.dropIns."borgbackup-job-vps.service".retry = {
+        Unit = {
+          Wants = "network-online.target";
+          After = "network-online.target";
+          # After waking from sleep the network can take a moment: up to 6 tries, 10 minutes apart
+          StartLimitIntervalSec = 3 * 60 * 60;
+          StartLimitBurst = 6;
+        };
+        Service = {
           Restart = "on-failure";
           RestartSec = "10min";
         };

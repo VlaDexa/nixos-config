@@ -10,6 +10,7 @@
     ./matrix-client.nix
     ./plymouth.nix
     ./rusticl.nix
+    ./systemd-check.nix
     ./jackett.nix
     ./backup.nix
   ];

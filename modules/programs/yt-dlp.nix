@@ -32,6 +32,7 @@
         systemd.user.services.bgutil-ytdlp-pot-provider-server = {
           Unit = {
             After = [ "network-online.target" ];
+            PartOf = [ "graphical-session.target" ];
             Description = pkgs.nur.repos.vladexa.bgutil-ytdlp-pot-provider.server.meta.description;
           };
           Service = {
@@ -56,7 +57,6 @@
             ];
             RestrictNamespaces = true;
             RestrictRealtime = true;
-            PartOf = [ "graphical-session.target" ];
           };
           Install.WantedBy = [ "graphical-session.target" ];
         };

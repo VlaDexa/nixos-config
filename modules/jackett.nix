@@ -1,36 +1,56 @@
 {
   flake.modules.nixos.jackett =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
-      mkProxy = name: backendPort: {
-        description = "Socket proxy for ${name}";
-        requires = [
-          "${name}.service"
-          "${name}-proxy.socket"
-        ];
-        after = [
-          "${name}.service"
-          "${name}-proxy.socket"
-        ];
+      mkProxy = systemd: name: port: backendPort: {
+        "${name}-proxy.service" = {
+          Unit = {
+            Description = "Socket proxy for ${name}";
+            Requires = [
+              "${name}.service"
+              "${name}-proxy.socket"
+            ];
+            After = [
+              "${name}.service"
+              "${name}-proxy.socket"
+            ];
+          };
+          Service = {
+            Type = "notify";
+            TimeoutStartSec = "180s";
 
-        serviceConfig = {
-          Type = "notify";
-          TimeoutStartSec = "180s";
+            # Wait for the backend to begin listening.
+            ExecStartPre = systemd.script {
+              inherit pkgs;
+              name = "wait-for-${name}";
+              runtimeInputs = [ pkgs.netcat-openbsd ];
+              text = ''
+                for ((i = 0; i < 120; i++)); do
+                  if nc -z -w 1 127.0.0.1 ${toString backendPort}; then
+                    exit 0
+                  fi
+                  sleep 1
+                done
+                exit 1
+              '';
+            };
 
-          # Wait for the backend to begin listening.
-          ExecStartPre = pkgs.writeShellScript "wait-for-${name}" ''
-            for ((i = 0; i < 120; i++)); do
-              if ${lib.getExe pkgs.netcat-openbsd} -z -w 1 127.0.0.1 ${toString backendPort}; then
-                exit 0
-              fi
-              ${lib.getExe' pkgs.coreutils "sleep"} 1
-            done
-            exit 1
-          '';
+            ExecStart = systemd.exec [
+              "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd"
+              "--exit-idle-time=5min"
+              "127.0.0.1:${toString backendPort}"
+            ];
+          };
+        };
 
-          ExecStart =
-            "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd "
-            + "--exit-idle-time=5min 127.0.0.1:${toString backendPort}";
+        "${name}-proxy.socket" = {
+          Socket.ListenStream = "127.0.0.1:${toString port}";
+          Install.WantedBy = "sockets.target";
         };
       };
     in
@@ -58,21 +78,14 @@
           unitConfig.StopWhenUnneeded = true;
           environment.HOST = "127.0.0.1";
         };
-
-        jackett-proxy = mkProxy "jackett" 19117;
-        flaresolverr-proxy = mkProxy "flaresolverr" 18191;
       };
 
-      systemd.sockets = {
-        jackett-proxy = {
-          wantedBy = [ "sockets.target" ];
-          listenStreams = [ "127.0.0.1:9117" ];
+      systemd-nix =
+        { systemd, ... }:
+        {
+          units =
+            mkProxy systemd "jackett" 9117 config.services.jackett.port
+            // mkProxy systemd "flaresolverr" 8191 config.services.flaresolverr.port;
         };
-
-        flaresolverr-proxy = {
-          wantedBy = [ "sockets.target" ];
-          listenStreams = [ "127.0.0.1:8191" ];
-        };
-      };
     };
 }

@@ -91,6 +91,10 @@
       url = "git+https://git.sable.moe/SableClient/sable-next?ref=release";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    systemd-nix = {
+      url = "github:lucperkins/systemd.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs-patch-libgit-fix = {
       url = "https://github.com/NixOS/nixpkgs/pull/606791.patch";
       flake = false;
@@ -112,6 +116,7 @@
       plasma-manager,
       pre-commit-hooks,
       sops-nix,
+      systemd-nix,
       flake-parts,
       self,
       ...
@@ -148,6 +153,7 @@
                   programs.nixvim.nixpkgs.useGlobalPackages = true;
                 }
                 config.flake.homeModules.mpv
+                config.flake.homeModules.systemd-check
                 config.flake.homeModules.vaultwarden
                 config.flake.homeModules.vesktop
                 config.flake.homeModules.yt-dlp
@@ -158,6 +164,7 @@
                 home-manager.nixosModules.home-manager
                 disko.nixosModules.disko
                 sops-nix.nixosModules.sops
+                systemd-nix.nixosModules.default
                 {
                   sops.defaultSopsFile = ./secrets.yaml;
                 }
