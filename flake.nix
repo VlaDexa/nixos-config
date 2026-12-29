@@ -95,10 +95,6 @@
       url = "https://github.com/NixOS/nixpkgs/pull/606791.patch";
       flake = false;
     };
-    nixpkgs-patch-zluda-cargo-fix = {
-      url = "https://github.com/NixOS/nixpkgs/pull/607288.patch";
-      flake = false;
-    };
   };
   outputs =
     {
