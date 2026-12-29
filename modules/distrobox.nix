@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.distrobox = {
+  den.aspects.distrobox.nixos = {
     # Enable common container config files in /etc/containers
     virtualisation.containers.enable = true;
     virtualisation = {
@@ -15,7 +15,7 @@
     };
   };
 
-  flake.modules.homeManager.distrobox =
+  den.aspects.distrobox.homeManager =
     { osConfig, ... }:
     {
       services.podman.enable = osConfig.virtualisation.podman.enable;

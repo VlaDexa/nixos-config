@@ -1,5 +1,5 @@
 {
-  flake.homeModules.vaultwarden =
+  den.aspects.base.homeManager =
     {
       lib,
       pkgs,

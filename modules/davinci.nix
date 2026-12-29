@@ -1,17 +1,12 @@
-{ config, ... }:
+{ den, ... }:
 {
-  # imports = [ ./rusticl.nix ];
+  den.aspects.davinci = {
+    includes = [ den.aspects.rusticl ];
 
-  flake.modules.nixos.davinci =
-    {
-      pkgs,
-      ...
-    }:
-    {
-      imports = [ config.flake.modules.nixos.rusticl ];
-
-      environment.systemPackages = with pkgs; [
-        davinci-resolve
-      ];
-    };
+    nixos =
+      { pkgs, ... }:
+      {
+        environment.systemPackages = [ pkgs.davinci-resolve ];
+      };
+  };
 }

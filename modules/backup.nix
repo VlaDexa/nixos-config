@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.backup =
+  den.aspects.backup.nixos =
     {
       config,
       lib,

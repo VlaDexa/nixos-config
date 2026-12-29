@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.gaming =
+  den.aspects.gaming.nixos =
     { pkgs, ... }:
     {
       boot.kernelModules = [ "ntsync" ];
@@ -28,7 +28,7 @@
       };
     };
 
-  flake.modules.homeManager.gaming =
+  den.aspects.gaming.homeManager =
     {
       osConfig,
       pkgs,

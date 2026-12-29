@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.rusticl = { pkgs, ... }: {
+  den.aspects.rusticl.nixos = { pkgs, ... }: {
 
     environment.variables = {
       RUSTICL_ENABLE = "radeonsi";

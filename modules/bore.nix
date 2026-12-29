@@ -1,6 +1,11 @@
 { inputs, ... }:
 {
-  flake.modules.nixos.bore =
+  flake-file.inputs.bore-scheduler = {
+    url = "github:firelzrd/bore-scheduler";
+    flake = false;
+  };
+
+  den.aspects.bore.nixos =
     { lib, config, ... }:
     let
       firstArrayed = xs: [

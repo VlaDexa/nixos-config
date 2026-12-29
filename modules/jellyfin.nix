@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.jellyfin = {
+  den.aspects.jellyfin.nixos = {
     services.jellyfin = {
       enable = true;
       hardwareAcceleration = {

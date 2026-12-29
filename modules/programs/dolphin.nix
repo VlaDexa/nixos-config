@@ -1,6 +1,6 @@
 { withSystem, config, ... }:
 {
-  flake.modules.nixos.dolphin-overlay.nixpkgs.overlays = [
+  den.aspects.dolphin.nixos.nixpkgs.overlays = [
     config.flake.overlays.dolphin-wrapped
   ];
 

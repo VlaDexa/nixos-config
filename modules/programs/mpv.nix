@@ -1,5 +1,5 @@
 {
-  flake.homeModules.mpv =
+  den.aspects.base.homeManager =
     {
       config,
       lib,

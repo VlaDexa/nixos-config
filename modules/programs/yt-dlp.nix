@@ -1,5 +1,5 @@
 {
-  flake.homeModules.yt-dlp =
+  den.aspects.base.homeManager =
     {
       lib,
       pkgs,

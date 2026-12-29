@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.jackett =
+  den.aspects.jackett.nixos =
     {
       config,
       lib,

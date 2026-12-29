@@ -1,5 +1,5 @@
 {
-  flake.homeModules.vesktop.config = {
+  den.aspects.base.homeManager.config = {
     programs.vesktop = {
       settings = {
         arRPC = true;

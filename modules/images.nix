@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.images = { pkgs, ... }: {
+  den.aspects.images.homeManager = { pkgs, ... }: {
     home.packages = with pkgs; [
       digikam
       darktable

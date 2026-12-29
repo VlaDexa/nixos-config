@@ -1,8 +1,12 @@
-{ moduleWithSystem, ... }:
 {
-  flake.modules.homeManager.matrix-client = moduleWithSystem (
-    { inputs', ... }:
+  flake-file.inputs.sable = {
+    url = "git+https://git.sable.moe/SableClient/sable-next?ref=release";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  den.aspects.matrix-client.homeManager =
     {
+      inputs',
       pkgs,
       lib,
       config,
@@ -34,6 +38,5 @@
         pkgs.fluffychat
         inputs'.sable.packages.sable-desktop
       ];
-    }
-  );
+    };
 }
