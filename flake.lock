@@ -672,6 +672,27 @@
         "type": "github"
       }
     },
+    "nib": {
+      "inputs": {
+        "fenix": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798569778,
+        "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
+        "owner": "manic-systems",
+        "repo": "nib",
+        "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "nib",
+        "type": "github"
+      }
+    },
     "nix-index-database": {
       "inputs": {
         "nixpkgs": [
@@ -813,6 +834,9 @@
         "flake-parts": [
           "flake-parts"
         ],
+        "nib": [
+          "nib"
+        ],
         "nixpkgs": [
           "nixpkgs"
         ],
@@ -822,11 +846,11 @@
         "pre-commit-hooks": []
       },
       "locked": {
-        "lastModified": 1794571576,
-        "narHash": "sha256-ibDMPzBhgBWwfJTIv340Q0Dg5gNlfsVcZOS6JYEc01w=",
+        "lastModified": 1798641497,
+        "narHash": "sha256-SNkWlUf0ziTet0DaG0RtcT+LWCwhhukPR+gG1DrtmKM=",
         "owner": "VlaDexa",
         "repo": "nixvim-config",
-        "rev": "cc42c580147c0016f10ab6843cabb5fe1c3ae708",
+        "rev": "e5dbe3a364c7e551d16b17709947fcf1c3ca3e40",
         "type": "github"
       },
       "original": {
@@ -938,6 +962,7 @@
         "hyprland": "hyprland",
         "hyprshutdown": "hyprshutdown",
         "lanzaboote": "lanzaboote",
+        "nib": "nib",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",

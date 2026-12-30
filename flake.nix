@@ -51,9 +51,17 @@
         flake-parts.follows = "flake-parts";
       };
     };
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        fenix.follows = ""; # Only used for its Zed extension
+      };
+    };
     nixvim-config = {
       url = "github:VlaDexa/nixvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nib.follows = "nib";
       inputs.flake-parts.follows = "flake-parts";
       inputs.nixvim.follows = "nixvim";
       # Only for dev
