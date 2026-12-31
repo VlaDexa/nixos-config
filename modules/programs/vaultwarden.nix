@@ -50,8 +50,8 @@
         programs.rbw = {
           enable = cfg.enableRbw;
           settings = {
+            inherit (cfg) email;
             base_url = cfg.selfHostedUrl;
-            email = cfg.email;
             pinentry = pkgs.pinentry-qt;
           };
         };

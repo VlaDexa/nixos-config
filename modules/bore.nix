@@ -9,8 +9,7 @@
     in
     {
       boot.kernelPatches = firstArrayed (
-        [ ]
-        ++ (lib.optional (lib.versionAtLeast config.boot.kernelPackages.kernel.version "7.1") {
+        (lib.optional (lib.versionAtLeast config.boot.kernelPackages.kernel.version "7.1") {
           name = "bore-scheduler";
           patch = "${inputs.bore-scheduler}/patches/stable/linux-7.1-bore/0001-linux7.1-rc1-bore-6.6.3.patch";
           structuredExtraConfig.SCHED_BORE = lib.kernel.yes;
@@ -42,7 +41,6 @@
             patch = "${inputs.bore-scheduler}/patches/stable/linux-6.6-bore/0002-sched-fair-Prefer-full-idle-SMT-cores-by-Andrea-Righ.patch";
           }
         ])
-        ++ [ ]
       );
 
       # Works worse with BORE

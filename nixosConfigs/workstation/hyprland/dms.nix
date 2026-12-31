@@ -9,7 +9,7 @@
       ...
     }:
     let
-      hyprland = config.wayland.windowManager.hyprland;
+      inherit (config.wayland.windowManager) hyprland;
       hyprlandEnabled = hyprland.enable;
       hyprlandConf = hyprland.settings.config;
       mkIfHyprland = lib.mkIf hyprlandEnabled;

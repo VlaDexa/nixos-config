@@ -82,7 +82,7 @@
   sops.secrets.workstation-location = {
     path = "/etc/geolocation";
     mode = "600";
-    group = config.users.users.geoclue.group;
+    inherit (config.users.users.geoclue) group;
     owner = config.users.users.geoclue.name;
     restartUnits = [ "geoclue.service" ];
   };

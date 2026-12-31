@@ -17,10 +17,10 @@
         };
       bezier =
         { name, points }:
-        (curve {
+        curve {
           inherit name points;
           type = "bezier";
-        });
+        };
       spring =
         {
           name,
@@ -28,7 +28,7 @@
           stiffness,
           dampening,
         }:
-        (curve {
+        curve {
           inherit
             name
             mass
@@ -36,7 +36,7 @@
             dampening
             ;
           type = "spring";
-        });
+        };
     in
     [
       (bezier {
